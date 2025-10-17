@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WebRTC 1-to-1 Video Chat</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <h2>WebRTC 1-to-1 Video Chat</h2>
+
+    <div id="controls">
+      <input id="roomInput" placeholder="Enter room ID" />
+      <button id="joinBtn">Join Room</button>
+      <button id="startCallBtn" disabled>Start Call</button>
+      <button id="endCallBtn" disabled>End Call</button>
+    </div>
+
+    <div id="videos">
+      <div>
+        <h3>Local Video</h3>
+        <video id="localVideo" autoplay muted playsinline></video>
+      </div>
+      <div>
+        <h3>Remote Video</h3>
+        <video id="remoteVideo" autoplay playsinline></video>
+      </div>
+    </div>
+
+    <div id="notifications"></div>
+    <div id="incomingCall" class="hidden">
+      <p>Incoming Call...</p>
+      <button id="acceptBtn">Accept</button>
+      <button id="rejectBtn">Reject</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
